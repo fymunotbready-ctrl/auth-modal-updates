@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { EmptyStateWithSymbols, FullScreenSymbolsAnimation } from '@/components/animated-symbols'
 import { SFSymbol } from '@/components/sf-symbol'
+import { TechFacts } from '@/components/tech-facts'
 import Link from 'next/link'
 
 export default function DemoPage() {
@@ -244,6 +245,50 @@ export default function DemoPage() {
               </p>
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Tech Facts Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: false, amount: 0.2 }}
+          style={{ marginTop: 60, marginBottom: 60 }}
+        >
+          <h3
+            style={{
+              fontSize: 20,
+              fontWeight: 700,
+              marginBottom: 32,
+              color: '#ffffff',
+              textAlign: 'center',
+            }}
+          >
+            Random Tech Facts
+          </h3>
+          <TechFacts variant="card" maxWidth="900px" />
+        </motion.div>
+
+        {/* Tech Fact Inline Variants */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: false, amount: 0.2 }}
+          style={{ marginTop: 60, marginBottom: 60 }}
+        >
+          <h3
+            style={{
+              fontSize: 20,
+              fontWeight: 700,
+              marginBottom: 24,
+              color: '#ffffff',
+              textAlign: 'center',
+            }}
+          >
+            Inline Tech Facts
+          </h3>
+          <TechFacts variant="inline" maxWidth="900px" />
         </motion.div>
 
         {/* Another Empty State */}

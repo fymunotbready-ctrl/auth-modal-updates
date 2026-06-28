@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { GlassCardPremium } from '@/components/glass-card-premium'
+import { TechFacts } from '@/components/tech-facts'
 
 const ACCENT_RGB = '255,255,255'
 const ACCENT_HEX = '#ffffff'
@@ -286,6 +287,19 @@ We aim to respond to all inquiries within 48 hours.`,
               </div>
             </GlassCardPremium>
           ))}
+
+          {/* Tech facts interspersed between sections */}
+          <div style={{ margin: '80px 0 80px' }}>
+            <TechFacts variant="inline" maxWidth="900px" />
+          </div>
+
+          <div style={{ margin: '80px 0 80px' }}>
+            <TechFacts variant="inline" maxWidth="900px" />
+          </div>
+
+          <div style={{ margin: '80px 0 80px' }}>
+            <TechFacts variant="inline" maxWidth="900px" />
+          </div>
         </section>
 
         {/* Footer */}
