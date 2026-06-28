@@ -7,7 +7,12 @@ import { liquidGlass, glassModal, ACCENT_RGB, BASE_URL, apiFetch } from "./lib"
 export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: (name: string) => void }) {
   const [email, setEmail] = useState("")
   const [pass, setPass] = useState("")
+  const [confirmPass, setConfirmPass] = useState("")
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
   const [showPw, setShowPw] = useState(false)
+  const [showConfirmPw, setShowConfirmPw] = useState(false)
+  const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState("")
   const [isSignup, setIsSignup] = useState(false)
@@ -42,10 +47,32 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
 
   // Email/password login or signup against the real backend.
   const handleSubmit = async () => {
-    if (!email || !pass) {
-      setErr("Please fill in both fields.")
-      return
+    if (isSignup) {
+      // Signup validation
+      if (!firstName || !lastName || !email || !pass || !confirmPass) {
+        setErr("Please fill in all fields.")
+        return
+      }
+      if (pass.length < 8) {
+        setErr("Password must be at least 8 characters long.")
+        return
+      }
+      if (pass !== confirmPass) {
+        setErr("Passwords do not match.")
+        return
+      }
+      if (!agreedToTerms) {
+        setErr("Please agree to the Terms of Service.")
+        return
+      }
+    } else {
+      // Login validation
+      if (!email || !pass) {
+        setErr("Please fill in both fields.")
+        return
+      }
     }
+    
     if (!BASE_URL) {
       setErr("Backend not configured. Set NEXT_PUBLIC_CYBERSH_API.")
       return
@@ -54,9 +81,13 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
     setLoading(true)
     try {
       const path = isSignup ? "/auth/signup" : "/auth/login"
+      const body = isSignup 
+        ? JSON.stringify({ email, password: pass, first_name: firstName, last_name: lastName })
+        : JSON.stringify({ email, password: pass })
+      
       const res = await apiFetch(path, {
         method: "POST",
-        body: JSON.stringify({ email, password: pass }),
+        body,
       })
       const data = await res.json()
 
@@ -274,7 +305,7 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
             </>
           )}
 
-          {(view === "login" || view === "signup") && (
+          {view === "login" && (
             <>
               <label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "rgba(var(--text-rgb),0.55)", marginBottom: 7 }}>Email Address</label>
               <input
@@ -304,6 +335,102 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
                 >
                   {showPw ? <Ic.eyeOff s={16} /> : <Ic.eye s={16} />}
                 </button>
+              </div>
+            </>
+          )}
+
+          {view === "signup" && (
+            <>
+              <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "rgba(var(--text-rgb),0.55)", marginBottom: 7 }}>First Name</label>
+                  <input
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="John"
+                    style={{ ...inputStyle, width: "100%" }}
+                    onFocus={(e) => (e.target.style.borderColor = `rgba(${ACCENT_RGB},0.4)`)}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(var(--tint-rgb),0.09)")}
+                  />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "rgba(var(--text-rgb),0.55)", marginBottom: 7 }}>Last Name</label>
+                  <input
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    placeholder="Doe"
+                    style={{ ...inputStyle, width: "100%" }}
+                    onFocus={(e) => (e.target.style.borderColor = `rgba(${ACCENT_RGB},0.4)`)}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(var(--tint-rgb),0.09)")}
+                  />
+                </div>
+              </div>
+
+              <label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "rgba(var(--text-rgb),0.55)", marginBottom: 7 }}>Email Address</label>
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                type="email"
+                style={{ ...inputStyle, marginBottom: 16 }}
+                onFocus={(e) => (e.target.style.borderColor = `rgba(${ACCENT_RGB},0.4)`)}
+                onBlur={(e) => (e.target.style.borderColor = "rgba(var(--tint-rgb),0.09)")}
+              />
+
+              <label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "rgba(var(--text-rgb),0.55)", marginBottom: 7 }}>Password</label>
+              <div style={{ position: "relative", marginBottom: 16 }}>
+                <input
+                  value={pass}
+                  onChange={(e) => setPass(e.target.value)}
+                  type={showPw ? "text" : "password"}
+                  placeholder="At least 8 characters"
+                  style={{ ...inputStyle, padding: "11px 42px 11px 14px" }}
+                  onFocus={(e) => (e.target.style.borderColor = `rgba(${ACCENT_RGB},0.4)`)}
+                  onBlur={(e) => (e.target.style.borderColor = "rgba(var(--tint-rgb),0.09)")}
+                />
+                <button
+                  onClick={() => setShowPw(!showPw)}
+                  style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", padding: 2, color: "rgba(var(--tint-rgb),0.3)", display: "flex" }}
+                >
+                  {showPw ? <Ic.eyeOff s={16} /> : <Ic.eye s={16} />}
+                </button>
+              </div>
+
+              <label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "rgba(var(--text-rgb),0.55)", marginBottom: 7 }}>Confirm Password</label>
+              <div style={{ position: "relative", marginBottom: err ? 12 : 16 }}>
+                <input
+                  value={confirmPass}
+                  onChange={(e) => setConfirmPass(e.target.value)}
+                  type={showConfirmPw ? "text" : "password"}
+                  placeholder="Confirm your password"
+                  style={{ ...inputStyle, padding: "11px 42px 11px 14px" }}
+                  onFocus={(e) => (e.target.style.borderColor = `rgba(${ACCENT_RGB},0.4)`)}
+                  onBlur={(e) => (e.target.style.borderColor = "rgba(var(--tint-rgb),0.09)")}
+                />
+                <button
+                  onClick={() => setShowConfirmPw(!showConfirmPw)}
+                  style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", padding: 2, color: "rgba(var(--tint-rgb),0.3)", display: "flex" }}
+                >
+                  {showConfirmPw ? <Ic.eyeOff s={16} /> : <Ic.eye s={16} />}
+                </button>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: err ? 12 : 16 }}>
+                <input
+                  type="checkbox"
+                  checked={agreedToTerms}
+                  onChange={(e) => setAgreedToTerms(e.target.checked)}
+                  style={{
+                    cursor: "pointer",
+                    marginTop: 3,
+                    accentColor: `rgb(${ACCENT_RGB})`,
+                  }}
+                />
+                <label style={{ fontSize: 12, color: "rgba(var(--text-rgb),0.6)", lineHeight: 1.4, cursor: "pointer" }}>
+                  I agree to the{" "}
+                  <span style={{ color: `rgba(${ACCENT_RGB},0.8)` }}>Terms of Service</span> and{" "}
+                  <span style={{ color: `rgba(${ACCENT_RGB},0.8)` }}>Privacy Policy</span>
+                </label>
               </div>
             </>
           )}
@@ -411,13 +538,22 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
                 >
                   Back to Login
                 </button>
-              ) : isSignup ? (
+              ) : view === "signup" ? (
                 <>
                   Already have an account?{" "}
                   <button
                     onClick={() => {
+                      setView("login")
                       setIsSignup(false)
                       setErr("")
+                      setEmail("")
+                      setPass("")
+                      setConfirmPass("")
+                      setFirstName("")
+                      setLastName("")
+                      setAgreedToTerms(false)
+                      setShowPw(false)
+                      setShowConfirmPw(false)
                     }}
                     style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, color: "rgba(var(--text-rgb),0.75)", padding: 0 }}
                   >
@@ -429,8 +565,17 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
                   Don&apos;t have an account yet?{" "}
                   <button
                     onClick={() => {
+                      setView("signup")
                       setIsSignup(true)
                       setErr("")
+                      setEmail("")
+                      setPass("")
+                      setConfirmPass("")
+                      setFirstName("")
+                      setLastName("")
+                      setAgreedToTerms(false)
+                      setShowPw(false)
+                      setShowConfirmPw(false)
                     }}
                     style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, color: "rgba(var(--text-rgb),0.75)", padding: 0 }}
                   >
