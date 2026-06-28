@@ -2,6 +2,8 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { LenisProvider } from '@/components/lenis-provider'
+import { GlassFilters } from '@/components/glass-filters'
+import { GooeyBlobBackground } from '@/components/gooey-blob-background'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -55,6 +57,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased">
+        <GlassFilters />
+        <GooeyBlobBackground />
         <LenisProvider>
           {children}
           {process.env.NODE_ENV === 'production' && <Analytics />}

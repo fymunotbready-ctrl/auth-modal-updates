@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { GlassCardPremium } from '@/components/glass-card-premium'
 
 const ACCENT_RGB = '255,255,255'
 const ACCENT_HEX = '#ffffff'
@@ -256,41 +257,14 @@ We aim to respond to all inquiries within 48 hours.`,
               content: `These Terms of Service constitute the entire agreement between you and Cyber-SH regarding the use of the service, and supersede all prior negotiations, agreements, and understandings. If any part of these terms is found to be unenforceable, that part will be severed and the remainder will remain in effect.`,
             },
           ].map((section, idx) => (
-            <motion.div
+            <GlassCardPremium
               key={idx}
-              style={{
-                marginBottom: 48,
-              }}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -40 }}
-              transition={{
-                duration: 0.7,
-                delay: idx * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: false, amount: 0.2 }}
+              delay={idx * 0.05}
+              filter={idx % 3 === 0 ? 'premium' : idx % 3 === 1 ? 'refraction' : 'lensing'}
+              className="mb-12"
             >
               <div style={{
                 padding: '32px',
-                borderRadius: 16,
-                background: `linear-gradient(160deg,
-                  rgba(${ACCENT_RGB},0.08) 0%,
-                  rgba(${ACCENT_RGB},0.04) 35%,
-                  rgba(255,255,255,0.02) 65%,
-                  rgba(${ACCENT_RGB},0.03) 100%)`,
-                backdropFilter: 'blur(32px) saturate(230%) brightness(1.08)',
-                WebkitBackdropFilter: 'blur(32px) saturate(230%) brightness(1.08)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                borderTopColor: 'rgba(255,255,255,0.3)',
-                borderBottomColor: 'rgba(0,0,0,0.15)',
-                boxShadow: [
-                  'inset 0 2px 0 rgba(255,255,255,0.3)',
-                  'inset 1.5px 0 0 rgba(255,255,255,0.15)',
-                  'inset -1.5px 0 0 rgba(255,255,255,0.08)',
-                  'inset 0 -2px 0 rgba(0,0,0,0.1)',
-                  '0 8px 32px rgba(0,0,0,0.3)',
-                ].join(','),
               }}>
                 <h2 style={{
                   fontSize: 20,
@@ -310,7 +284,7 @@ We aim to respond to all inquiries within 48 hours.`,
                   {section.content}
                 </p>
               </div>
-            </motion.div>
+            </GlassCardPremium>
           ))}
         </section>
 
