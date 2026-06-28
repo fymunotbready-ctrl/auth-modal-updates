@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { EmptyStateWithSymbols, FullScreenSymbolsAnimation } from '@/components/animated-symbols'
+import { SFSymbol } from '@/components/sf-symbol'
 import Link from 'next/link'
 
 export default function DemoPage() {
@@ -157,32 +158,32 @@ export default function DemoPage() {
             {
               title: 'Streaming Motion',
               description: 'Particles flow naturally with momentum and damping for smooth streaming effect',
-              emoji: '🌊',
+              symbol: 'wave',
             },
             {
               title: 'Mouse Tracking',
               description: 'Symbols react to your cursor with gentle attraction within a 150px radius',
-              emoji: '🎯',
+              symbol: 'target',
             },
             {
               title: 'Scroll Reactive',
               description: 'Animation responds to scroll position for dynamic parallax effects',
-              emoji: '📜',
+              symbol: 'document',
             },
             {
               title: 'Continuous Loop',
               description: 'Symbols wrap around screen edges for endless streaming effect',
-              emoji: '♾️',
+              symbol: 'infinity',
             },
             {
               title: 'SF Symbols',
               description: 'Stars, rockets, supercars, meteors and more create a sci-fi aesthetic',
-              emoji: '⭐',
+              symbol: 'star',
             },
             {
               title: 'Performance Optimized',
               description: 'GPU-accelerated with requestAnimationFrame for smooth 60fps animation',
-              emoji: '⚡',
+              symbol: 'lightning',
             },
           ].map((item, idx) => (
             <motion.div
@@ -207,11 +208,19 @@ export default function DemoPage() {
             >
               <div
                 style={{
-                  fontSize: 32,
                   marginBottom: 12,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 40,
+                  height: 40,
                 }}
               >
-                {item.emoji}
+                <SFSymbol
+                  name={item.symbol as any}
+                  size="lg"
+                  color="rgba(255,255,255,0.8)"
+                />
               </div>
               <h4
                 style={{

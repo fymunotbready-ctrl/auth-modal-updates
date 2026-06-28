@@ -2,7 +2,7 @@
 
 ## Overview
 
-The animated symbols component provides interactive streaming particle animations with stars, rockets, supercars, and meteors. It includes three interaction modes: continuous loop animation, mouse tracking, and scroll reactivity.
+The animated symbols component provides interactive streaming particle animations using SF Symbols (stars, rockets, supercars, bolts, and sparkles). It includes three interaction modes: continuous loop animation, mouse tracking, and scroll reactivity. All emojis have been replaced with professional SF Symbol vector graphics.
 
 ## Components
 
@@ -110,8 +110,18 @@ export default function Page() {
 ### Symbols
 Edit the `SYMBOLS` array in `animated-symbols.tsx`:
 ```tsx
-const SYMBOLS = ['⭐', '🚀', '🚗', '☄️', '✨', '🌠', '💫', '🛸']
+const SYMBOLS = ['star.fill', 'airplane', 'car.fill', 'bolt.fill', 'sparkles', 'zap', 'infinity', 'shield.fill']
 ```
+
+Available SF Symbols from `lib/sf-symbols.ts`:
+- `star.fill` - Star
+- `airplane` - Rocket/Airplane
+- `car.fill` - Supercar
+- `bolt.fill` - Lightning bolt
+- `sparkles` - Sparkle effect
+- `zap` - Zap/Thunder
+- `infinity` - Infinity symbol
+- `shield.fill` - Shield
 
 ### Symbol Count
 Change the array length in initialization:

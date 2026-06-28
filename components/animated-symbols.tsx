@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { SFSymbol } from './sf-symbol'
 
 interface Symbol {
   id: number
@@ -15,7 +16,7 @@ interface Symbol {
   opacity: number
 }
 
-const SYMBOLS = ['⭐', '🚀', '🚗', '☄️', '✨', '🌠', '💫', '🛸']
+const SYMBOLS = ['star.fill', 'airplane', 'car.fill', 'bolt.fill', 'sparkles', 'zap', 'infinity', 'shield.fill'] as const
 
 export function AnimatedSymbols() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -155,16 +156,21 @@ export function AnimatedSymbols() {
             position: 'absolute',
             left: symbol.x,
             top: symbol.y,
-            fontSize: symbol.size,
             opacity: symbol.opacity,
             rotate: symbol.rotation,
             filter: 'drop-shadow(0 4px 12px rgba(255,255,255,0.2))',
-            textShadow: '0 0 8px rgba(255,255,255,0.4)',
             transition: 'all 0.15s ease-out',
             willChange: 'transform, opacity',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          {symbol.icon}
+          <SFSymbol
+            name={symbol.icon as any}
+            size={symbol.size}
+            color="rgba(255,255,255,0.8)"
+          />
         </motion.div>
       ))}
     </div>
