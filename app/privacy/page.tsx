@@ -2,28 +2,15 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 
 const ACCENT_RGB = '255,255,255'
 const ACCENT_HEX = '#ffffff'
 
 export default function PrivacyPage() {
-  const [scrollProgress, setScrollProgress] = useState(0)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const windowHeight = document.documentElement.scrollHeight - window.innerHeight
-      const scrolled = window.scrollY / windowHeight
-      setScrollProgress(Math.min(scrolled, 1))
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const sectionVariant = {
-    opacity: 1 - scrollProgress * 0.1,
-    transform: `translateY(${scrollProgress * 8}px)`,
-  }
+  const { scrollY } = useScroll()
+  const opacity = useTransform(scrollY, [0, 500], [1, 0.8])
+  const scale = useTransform(scrollY, [0, 300], [1, 0.95])
 
   return (
     <div style={{
@@ -100,46 +87,68 @@ export default function PrivacyPage() {
       {/* Main Content */}
       <div style={{ position: 'relative', zIndex: 1 }}>
         {/* Hero Section */}
-        <section style={{
-          maxWidth: 900,
-          margin: '0 auto',
-          padding: '80px 24px 60px',
-          textAlign: 'center',
-        }}>
-          <div style={{
-            display: 'inline-block',
-            padding: '8px 16px',
-            borderRadius: 20,
-            fontSize: 12,
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            marginBottom: 32,
-            background: `rgba(${ACCENT_RGB},0.1)`,
-            color: ACCENT_HEX,
-            border: `1px solid rgba(${ACCENT_RGB},0.2)`,
-          }}>
-            Privacy Policy
-          </div>
-          <h1 style={{
-            fontSize: 'clamp(32px,5vw,56px)',
-            fontWeight: 700,
-            lineHeight: 1.2,
-            letterSpacing: '-0.02em',
-            margin: '0 0 16px',
-          }}>
-            Your Privacy Matters
-          </h1>
-          <p style={{
-            fontSize: 16,
-            lineHeight: 1.6,
-            color: 'rgba(255,255,255,0.55)',
-            maxWidth: 600,
+        <motion.section
+          style={{
+            maxWidth: 900,
             margin: '0 auto',
-          }}>
+            padding: '80px 24px 60px',
+            textAlign: 'center',
+            opacity,
+            scale,
+          }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <motion.div
+            style={{
+              display: 'inline-block',
+              padding: '8px 16px',
+              borderRadius: 20,
+              fontSize: 12,
+              fontWeight: 600,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              marginBottom: 32,
+              background: `rgba(${ACCENT_RGB},0.1)`,
+              color: ACCENT_HEX,
+              border: `1px solid rgba(${ACCENT_RGB},0.2)`,
+            }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            Privacy Policy
+          </motion.div>
+          <motion.h1
+            style={{
+              fontSize: 'clamp(32px,5vw,56px)',
+              fontWeight: 700,
+              lineHeight: 1.2,
+              letterSpacing: '-0.02em',
+              margin: '0 0 16px',
+            }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            Your Privacy Matters
+          </motion.h1>
+          <motion.p
+            style={{
+              fontSize: 16,
+              lineHeight: 1.6,
+              color: 'rgba(255,255,255,0.55)',
+              maxWidth: 600,
+              margin: '0 auto',
+            }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
             Learn how Cyber-SH collects, uses, and protects your personal information.
-          </p>
-        </section>
+          </motion.p>
+        </motion.section>
 
         {/* Content Sections */}
         <section style={{
@@ -241,14 +250,20 @@ Web: https://cyber-sh.app/contact
 We aim to respond to all inquiries within 30 days.`,
             },
           ].map((section, idx) => (
-            <div
+            <motion.div
               key={idx}
               style={{
                 marginBottom: 48,
-                opacity: 1 - scrollProgress * 0.08,
-                transform: `translateY(${scrollProgress * 6}px)`,
-                transition: 'all 0.6s cubic-bezier(0.22,1,0.36,1)',
               }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -40 }}
+              transition={{
+                duration: 0.7,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: false, amount: 0.2 }}
             >
               <div style={{
                 padding: '32px',
@@ -289,7 +304,7 @@ We aim to respond to all inquiries within 30 days.`,
                   {section.content}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </section>
 
