@@ -10,9 +10,15 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'Cyber-SH — AI Security Assistant',
+  description: 'Five modes, persistent memory, security toolkit',
   generator: 'v0.app',
+  openGraph: {
+    title: 'Cyber-SH — AI Security Assistant',
+    description: 'Five modes, persistent memory, security toolkit',
+    type: 'website',
+    url: 'https://cyber-sh.app',
+  },
   icons: {
     icon: [
       {
